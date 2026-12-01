@@ -64,7 +64,7 @@ jobs:
           export COMMIT_MSG=$(git log -1 --pretty=%s)
           export COMMIT_AUTHOR=$(git log -1 --pretty=%an)
           export COMMIT_DATE=$(git log -1 --pretty=%cI)
-          export RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          RUN_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           export APK_SIZE=$(stat -c%s "dist/${APK_FILE}")
 
           if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
