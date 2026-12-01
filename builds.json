@@ -1,5 +1,16 @@
 [
   {
+    "sha": "571e006fb38c94ec43d49284e98d735f1e4d8b67",
+    "shortSha": "571e006",
+    "message": "Update android-apk.yml",
+    "author": "davidez2",
+    "date": "2026-12-01T13:15:38+02:00",
+    "runId": "46634702761",
+    "runUrl": "https://github.com/davidez2/InventoryScannerApp/actions/runs/46634702761",
+    "apkFile": "InventoryScannerApp-debug-571e006.apk",
+    "sizeBytes": 39883422
+  },
+  {
     "sha": "865774c3b56e2b7d12b73a8d1537f8b1f725ca00",
     "shortSha": "865774c",
     "message": "Update README.md",
