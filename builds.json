@@ -1,0 +1,13 @@
+[
+  {
+    "sha": "9cc7e4087650d3f22ebd83bc6f58dc0d6e1b4da2",
+    "shortSha": "9cc7e40",
+    "message": "Export metadata environment variables for GitHub Pages manifest",
+    "author": "davidez2",
+    "date": "2026-12-01T08:45:48+02:00",
+    "runId": "46592967414",
+    "runUrl": "https://github.com/davidez2/InventoryScannerApp/actions/runs/46592967414",
+    "apkFile": "InventoryScannerApp-debug-9cc7e40.apk",
+    "sizeBytes": 39883422
+  }
+]
