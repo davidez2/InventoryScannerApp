@@ -1,0 +1,61 @@
+<resources>
+    <string name="app_name">סורק מלאי - עדכון ברקודים</string>
+    <string name="import_csv">טעינת קובץ CSV</string>
+    <string name="export_csv">ייצוא קובץ מעודכן</string>
+    <string name="share_csv">שיתוף במייל</string>
+    <string name="save_to_device">שמירה במכשיר</string>
+    <string name="search_hint">חיפוש פריט, תעודה, כתובת, מחסן, ברקוד...</string>
+    
+    <!-- Filter tabs -->
+    <string name="filter_all">הכל</string>
+    <string name="filter_pending">ממתינים לסריקה</string>
+    <string name="filter_completed">הושלמו</string>
+
+    <!-- Headers / Schema -->
+    <string name="col_warehouse">מחסן</string>
+    <string name="col_warehouse_desc">תאור מחסן</string>
+    <string name="col_document">תעודה</string>
+    <string name="col_item_desc">תאור פריט</string>
+    <string name="col_barcode">טבוע (ברקוד/סידורי)</string>
+    <string name="col_address">כתובת (מיקום)</string>
+
+    <!-- Scanner & Update -->
+    <string name="scan_barcode_title">עדכון פריט וברקוד</string>
+    <string name="scan_instruction">כוון את המצלמה אל הברקוד לסריקה</string>
+    <string name="manual_input_label">ערך טבוע (ברקוד/מספר סידורי)</string>
+    <string name="save_button">שמור</string>
+    <string name="cancel_button">ביטול</string>
+    <string name="next_item">הבא</string>
+    <string name="prev_item">הקודם</string>
+    <string name="item_updated_success">עודכן בהצלחה</string>
+    <string name="torch_on">פנס פועל</string>
+    <string name="torch_off">פנס כבוי</string>
+
+    <!-- Session & Reset -->
+    <string name="new_file">קובץ חדש</string>
+    <string name="reset_session">איפוס נתונים</string>
+    <string name="confirm_reset_title">פתיחת קובץ חדש</string>
+    <string name="confirm_reset_message">האם אתה בטוח שברצונך להתחיל קובץ חדש? ההתקדמות הנוכחית תוחלף בקובץ החדש. מומלץ לייצא את הקובץ הנוכחי לפני כן.</string>
+    <string name="confirm_button">אישור</string>
+    <string name="discard_button">המשך ללא שמירה</string>
+
+    <!-- Status & Metrics -->
+    <string name="total_items">סה"כ פריטים</string>
+    <string name="completed_items">הושלמו</string>
+    <string name="pending_items">ממתינים</string>
+    <string name="status_pending">טרם עודכן</string>
+    <string name="status_scanned">עודכן</string>
+    <string name="no_items_found">לא נמצאו פריטים תואמים לחיפוש</string>
+    <string name="empty_state_title">אין קובץ מלאי פעיל</string>
+    <string name="empty_state_desc">בחר קובץ CSV מהמכשיר כדי להתחיל בסריקה ועדכון טבוע</string>
+    <string name="active_file_label">קובץ פעיל:</string>
+    <string name="last_modified_label">עודכן לאחרונה:</string>
+
+    <!-- Errors & Permissions -->
+    <string name="camera_permission_required">נדרשת הרשאת מצלמה לצורך סריקת ברקודים.</string>
+    <string name="grant_permission">אשר הרשאה</string>
+    <string name="error_importing_csv">שגיאה בטעינת הקובץ: %1$s</string>
+    <string name="error_exporting_csv">שגיאה בייצוא הקובץ: %1$s</string>
+    <string name="success_exporting_csv">הקובץ יוצא בהצלחה: %1$s</string>
+    <string name="invalid_csv_schema">מבנה הקובץ אינו תואם. נדרשות 6 עמודות: מחסן, תאור מחסן, תעודה, תאור פריט, טבוע, כתובת</string>
+</resources>
