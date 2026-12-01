@@ -65,6 +65,8 @@ jobs:
           GIT_RUN_ID: ${{ github.run_id }}
           
         run: |
+          set -x
+          set -euo pipefail
           env |grep GIT
           export COMMIT_MSG=$(git log -1 --pretty=%s)
           export COMMIT_AUTHOR=$(git log -1 --pretty=%an)
