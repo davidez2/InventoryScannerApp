@@ -2,12 +2,17 @@ name: Build Android APK
 
 on:
   push:
+    branches-ignore:
+      - gh-pages
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
-    name: Build & Test APK
+    name: Build & Publish APK
     runs-on: ubuntu-latest
 
     steps:
@@ -38,9 +43,11 @@ jobs:
       - name: Prepare APK with commit SHA
         run: |
           SHORT_SHA="${GITHUB_SHA::7}"
+          APK_FILE="InventoryScannerApp-debug-${SHORT_SHA}.apk"
           echo "SHORT_SHA=$SHORT_SHA" >> "$GITHUB_ENV"
+          echo "APK_FILE=$APK_FILE" >> "$GITHUB_ENV"
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk "dist/InventoryScannerApp-debug-${SHORT_SHA}.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "dist/${APK_FILE}"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -48,3 +55,76 @@ jobs:
           name: InventoryScannerApp-debug-${{ env.SHORT_SHA }}
           path: dist/InventoryScannerApp-debug-*.apk
           if-no-files-found: error
+
+      - name: Publish APK to GitHub Pages (gh-pages)
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          COMMIT_MSG=$(git log -1 --pretty=%s)
+          COMMIT_AUTHOR=$(git log -1 --pretty=%an)
+          COMMIT_DATE=$(git log -1 --pretty=%cI)
+          RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          APK_SIZE=$(stat -c%s "dist/${APK_FILE}")
+
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git clone --depth 1 --branch gh-pages "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pages-deploy
+          else
+            mkdir -p pages-deploy
+            git init pages-deploy
+            git -C pages-deploy checkout -b gh-pages
+            git -C pages-deploy remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          fi
+
+          mkdir -p pages-deploy/apks
+          cp "dist/${APK_FILE}" "pages-deploy/apks/${APK_FILE}"
+          cp "dist/${APK_FILE}" "pages-deploy/apks/InventoryScannerApp-latest.apk"
+          cp .github/pages/index.html pages-deploy/index.html
+          touch pages-deploy/.nojekyll
+
+          python3 - <<'PY'
+          import json, os
+
+          builds_path = "pages-deploy/builds.json"
+          builds = []
+          if os.path.exists(builds_path):
+              try:
+                  with open(builds_path, "r", encoding="utf-8") as f:
+                      builds = json.load(f)
+              except Exception:
+                  builds = []
+
+          entry = {
+              "sha": os.environ["GITHUB_SHA"],
+              "shortSha": os.environ["SHORT_SHA"],
+              "message": os.environ.get("COMMIT_MSG", ""),
+              "author": os.environ.get("COMMIT_AUTHOR", ""),
+              "date": os.environ.get("COMMIT_DATE", ""),
+              "runId": os.environ["GITHUB_RUN_ID"],
+              "runUrl": os.environ["RUN_URL"],
+              "apkFile": os.environ["APK_FILE"],
+              "sizeBytes": int(os.environ["APK_SIZE"]),
+          }
+
+          builds = [b for b in builds if b.get("sha") != entry["sha"]]
+          builds.insert(0, entry)
+
+          # Keep latest 25 builds on GitHub Pages to avoid unbounded repo growth
+          kept = builds[:25]
+          kept_files = {b["apkFile"] for b in kept} | {"InventoryScannerApp-latest.apk"}
+          apks_dir = "pages-deploy/apks"
+          for fname in os.listdir(apks_dir):
+              if fname.endswith(".apk") and fname not in kept_files:
+                  os.remove(os.path.join(apks_dir, fname))
+
+          with open(builds_path, "w", encoding="utf-8") as f:
+              json.dump(kept, f, ensure_ascii=False, indent=2)
+          PY
+
+          git -C pages-deploy config user.name "github-actions[bot]"
+          git -C pages-deploy config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C pages-deploy add -A
+          if ! git -C pages-deploy diff --cached --quiet; then
+            git -C pages-deploy commit -m "Publish APK for ${SHORT_SHA}"
+            git -C pages-deploy push -u origin gh-pages
+          fi

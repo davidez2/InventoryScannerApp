@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>סורק מלאי - הורדות APK</title>
+  <style>
+    :root {
+      --primary: #1565c0;
+      --primary-dark: #0d47a1;
+      --accent: #2e7d32;
+      --accent-hover: #1b5e20;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --border: #e0e4ea;
+      --text: #212121;
+      --muted: #616161;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 28px 16px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 0.98rem;
+    }
+    main {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .latest-card {
+      border-right: 5px solid var(--accent);
+    }
+    .badge {
+      display: inline-block;
+      background: #e3f2fd;
+      color: var(--primary-dark);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      direction: ltr;
+    }
+    .badge-latest {
+      background: #e8f5e9;
+      color: var(--accent);
+      font-family: inherit;
+      margin-left: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 10px;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      border-radius: 8px;
+      background: var(--primary);
+    }
+    .btn-sm:hover { background: var(--primary-dark); }
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 8px 0 14px;
+    }
+    .meta a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .meta a:hover { text-decoration: underline; }
+    .build-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .build-item:last-child { border-bottom: none; }
+    .build-info { flex: 1 1 320px; }
+    .build-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .note {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      color: #5d4037;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>סורק מלאי - הורדות APK</h1>
+    <p>בנייה אוטומטית עבור כל Commit מתוך מאגר InventoryScannerApp</p>
+  </header>
+
+  <main>
+    <section id="latest-section" class="card latest-card">
+      <div>טוען את הגרסה האחרונה...</div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top: 0;">היסטוריית גרסאות לפי Commit</h2>
+      <div id="builds-list">טוען רשימת גרסאות...</div>
+    </section>
+
+    <div class="note">
+      <strong>התקנה במכשיר אנדרואיד:</strong> לחצו על כפתור ההורדה כדי להוריד את קובץ ה-<code>.apk</code> ישירות למכשיר ופתחו אותו. בהתקנה ראשונה ייתכן שהמכשיר יבקש לאשר התקנת אפליקציות מהדפדפן.
+    </div>
+
+    <footer>
+      <a href="https://github.com/davidez2/InventoryScannerApp" target="_blank" rel="noopener">צפייה בקוד המקור ב-GitHub</a>
+    </footer>
+  </main>
+
+  <script>
+    function formatSize(bytes) {
+      if (!bytes) return "";
+      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "";
+      try {
+        return new Date(iso).toLocaleString("he-IL", {
+          dateStyle: "short",
+          timeStyle: "short"
+        });
+      } catch {
+        return iso;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function loadBuilds() {
+      const latestEl = document.getElementById("latest-section");
+      const listEl = document.getElementById("builds-list");
+
+      try {
+        const res = await fetch("builds.json?t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const builds = await res.json();
+
+        if (!Array.isArray(builds) || builds.length === 0) {
+          latestEl.innerHTML = "<p>טרם פורסמו קבצי APK.</p>";
+          listEl.innerHTML = "<p>אין גרסאות זמינות עדיין.</p>";
+          return;
+        }
+
+        const latest = builds[0];
+        latestEl.innerHTML = `
+          <div>
+            <span class="badge badge-latest">גרסה אחרונה</span>
+            <span class="badge">${escapeHtml(latest.shortSha)}</span>
+          </div>
+          <h2 style="margin: 10px 0 4px;">${escapeHtml(latest.message)}</h2>
+          <div class="meta">
+            תאריך: ${escapeHtml(formatDate(latest.date))}
+            ${latest.sizeBytes ? " • גודל: " + escapeHtml(formatSize(latest.sizeBytes)) : ""}
+            • <a href="https://github.com/davidez2/InventoryScannerApp/commit/${encodeURIComponent(latest.sha)}" target="_blank" rel="noopener">פרטי Commit</a>
+            • <a href="${escapeURIComponent(latest.runUrl)}" target="_blank" rel="noopener">יומן בנייה</a>
+          </div>
+          <a class="btn" href="apks/InventoryScannerApp-latest.apk" download>הורד APK עדכני</a>
+        `;
+
+        listEl.innerHTML = builds.map((b, idx) => `
+          <div class="build-item">
+            <div class="build-info">
+              <div class="build-title">
+                <span class="badge">${escapeHtml(b.shortSha)}</span>
+                ${idx === 0 ? '<span class="badge badge-latest">חדש</span>' : ''}
+                ${escapeHtml(b.message)}
+              </div>
+              <div class="meta" style="margin: 2px 0 0;">
+                ${escapeHtml(formatDate(b.date))}
+                ${b.author ? " • " + escapeHtml(b.author) : ""}
+                ${b.sizeBytes ? " • " + escapeHtml(formatSize(b.sizeBytes)) : ""}
+                • <a href="https://github.com/davidez2/InventoryScannerApp/commit/${encodeURIComponent(b.sha)}" target="_blank" rel="noopener">Commit</a>
+              </div>
+            </div>
+            <a class="btn btn-sm" href="apks/${encodeURIComponent(b.apkFile)}" download>הורד APK</a>
+          </div>
+        `).join("");
+      } catch (err) {
+        latestEl.innerHTML = "<p>לא ניתן לטעון את רשימת הגרסאות כרגע.</p>";
+        listEl.innerHTML = "<p>שגיאה בטעינת נתונים.</p>";
+      }
+    }
+
+    loadBuilds();
+  </script>
+</body>
+</html>
